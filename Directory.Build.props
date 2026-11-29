@@ -1,0 +1,13 @@
+<Project>
+  <!--
+    Autodesk's RevitAPI.dll / RevitAPIUI.dll are NOT stored in this repository.
+    The projects reference them from your local Revit installation.
+    Default below is Revit 2018 (what the original samples were written against).
+    Override per machine without editing any project, e.g.:
+      msbuild /p:RevitInstallDir="C:\Program Files\Autodesk\Revit 2018\"
+    Note the trailing backslash.
+  -->
+  <PropertyGroup>
+    <RevitInstallDir Condition="'$(RevitInstallDir)' == ''">C:\Program Files\Autodesk\Revit 2018\</RevitInstallDir>
+  </PropertyGroup>
+</Project>

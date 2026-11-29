@@ -1,23 +1,26 @@
-# Revit API Samples
-Revit addin samples using Revit API. These samples are corresponding to a book related to Revit API development. All samples are based on Revit 2017 version and use C#.
+# Revit API Samples and AI Recipes
 
-## 1.5.BatchUpgrader
-Batch upgrade all Revit files (rvt or rfa) in a given folder.
+Practical recipes for building Autodesk Revit add-ins, and the knowledge an AI assistant needs to write them well.
+Covers **all Revit products** (Architecture, Structure, MEP), not only MEP.
 
-## 1.6.FBXExporter
-Export all Revit files (rvt) in a given folder as fbx files.
+> Status: restructuring in progress. The original samples are preserved in [`legacy/`](legacy). Nothing in
+> `recipes/` or `ai/` has been verified in Revit yet.
 
-## 1.7.GridCreation
-Quickly create grids based on base point and distances.
+## Layout
 
-## 1.8.BatchFamilyExport
-Export all custom families in a document to specified folder.
+| Path | What it is |
+|---|---|
+| [`recipes/`](recipes) | One task per folder: code, explanation, tests. Grouped by Revit functional area |
+| [`versions/`](versions) | Anything that depends on the Revit version (.NET Framework / .NET 8 / .NET 10) |
+| [`ai/`](ai) | Skills, memory templates, prompts, harness, evals for AI assistants |
+| [`shared/`](shared) | Shared source code |
+| [`tests/`](tests) | Shared test infrastructure |
+| [`docs/`](docs) | Version matrix, source policy, local setup, licensing note |
+| [`legacy/`](legacy) | The original Revit 2017/2018 samples, kept as-is |
 
-## 1.9.RoomNumbering
-Rename all rooms in the document based on their level.
+## Start here
+- Versions and runtimes: [docs/version-matrix.md](docs/version-matrix.md)
+- Build setup (the Revit API is referenced from your local install): [docs/local-setup.md](docs/local-setup.md)
+- Contribute a recipe: [CONTRIBUTING.md](CONTRIBUTING.md)
 
-## 1.10.BatchUpgrader
-Batch upgrade all Revit files (rvt or rfa) in a given folder with customized Ribbon tab and button.
-
-## 2.1. ElementSearch
-Search and show element in a document based on category and name.
+Autodesk's binaries are never stored in this repository. License: MIT (code written here only).

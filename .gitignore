@@ -5,3 +5,14 @@ packages/
 node_modules/
 *.suo
 *.user
+
+# Autodesk binaries must never be committed; reference them from the local Revit install
+Thirdparty/Autodesk/
+**/RevitAPI.dll
+**/RevitAPIUI.dll
+**/RevitNET.dll
+**/AdWindows.dll
+**/UIFramework.dll
+
+# Output of shared/Common/RAPWPF (Release OutputPath is ..\Release\)
+shared/Common/Release/
