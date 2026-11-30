@@ -14,9 +14,17 @@ Autodesk's developer blog says the .NET 10 update for 2025/2026 has **no API cha
 "should continue to work" unless affected by .NET 10 breaking changes, in which case they must be recompiled and
 retargeted ([source](https://blog.autodesk.io/autodesk-desktop-products-2025-2026-net-10-updates/)).
 
+## Add-in manifest locations
+
+| Revit | Locations | Source |
+|---|---|---|
+| 2026 and earlier | All users: `C:\ProgramData\Autodesk\Revit\Addins\Revit 2026\`; per user: `C:\Users\<user>\AppData\Roaming\Autodesk\Revit\Addins\Revit 2026\` (as printed for 2026) **[official]** | [Add-in Registration, Revit 2026](https://help.autodesk.com/view/RVT/2026/ENU/?guid=Revit_API_Revit_API_Developers_Guide_Introduction_Add_In_Integration_Add_in_Registration_html) |
+| 2027 | All users moved to `C:\Program Files\Autodesk\Revit\Addins\20XX` and `C:\Program Files\Autodesk\ApplicationPlugins`; per-user locations "still supported" **[official]** | [Autodesk Developer Blog, 2026-04-10](https://blog.autodesk.io/revit-2027-sdk-net-10-api-changes-and-additions/) |
+
 ## Not yet verified (do not rely on these)
 
 - The correct `TargetFramework` value for each version (Autodesk's pages do not spell it out).
 - Whether an add-in built for .NET 8 loads on Revit 2025.5 / 2026.5 (Autodesk says "should continue to work"; no guarantee is stated).
-- Whether the per-version `.addin` folder locations changed in Revit 2027.
+- The per-user `.addin` folder for Revit 2027 (Autodesk says it is still supported but does not print the path).
+- The exact spelling of the year folder (`Revit 2026` on Autodesk's 2026 page, `20XX` in the 2027 post, a `{{RelYear}}` placeholder in the Hello World walkthrough).
 - Where the Revit 2027 SDK is officially distributed.

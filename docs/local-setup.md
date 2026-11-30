@@ -14,16 +14,28 @@ Override it without editing any project (note the trailing backslash):
 > been tested on Windows yet.
 
 ## Installing an add-in for yourself
-Revit reads `.addin` manifests from two folders and loads both together in alphabetical order; if a per-user and
-an all-users manifest share a file name, the all-users one is ignored. Locations below are from Autodesk's
-Revit 2026 *Add-in Registration* page
+Revit reads `.addin` manifests from two kinds of folder and loads both together in alphabetical order; if a per-user
+and an all-users manifest share a file name, the all-users one is ignored. As printed on Autodesk's Revit 2026
+*Add-in Registration* page
 ([source](https://help.autodesk.com/view/RVT/2026/ENU/?guid=Revit_API_Revit_API_Developers_Guide_Introduction_Add_In_Integration_Add_in_Registration_html)):
 
-- Current user only: `%APPDATA%\Autodesk\Revit\Addins\Revit <year>\`
-- All users: `C:\ProgramData\Autodesk\Revit\Addins\Revit <year>\`
+- Current user only: `C:\Users\<user>\AppData\Roaming\Autodesk\Revit\Addins\Revit 2026\`
+- All users: `C:\ProgramData\Autodesk\Revit\Addins\Revit 2026\`
 
-Each manifest needs `Assembly`, `FullClassName` and `AddInId`. **Not verified:** whether these locations changed
-in Revit 2027.
+Replace `Revit 2026` with your Revit version. Autodesk's pages do not write the year consistently: the Hello World
+walkthrough prints a `{{RelYear}}` placeholder and the Revit 2027 post prints `20XX`. If the folder on your machine
+is named differently, use the existing subfolder for your Revit version.
+
+**Revit 2027 moved the all-users locations (official).** Autodesk's developer blog
+([Revit 2027 SDK: .NET 10 Migration and Key API Changes](https://blog.autodesk.io/revit-2027-sdk-net-10-api-changes-and-additions/),
+2026-04-10) says all-user add-ins are now read from `C:\Program Files\Autodesk\Revit\Addins\20XX` and
+`C:\Program Files\Autodesk\ApplicationPlugins` instead of `C:\ProgramData\Autodesk\Revit\Addins\20XX` and
+`C:\ProgramData\Autodesk\ApplicationPlugins`, for "improved security", and that this changes the value of
+`Application.AllUsersAddinsLocation`. Per-user locations are "still supported"; the post does not give their path.
+The Revit 2027 *Add-in Registration* help page could not be read when we checked (Page Not Found), so the blog post
+is the only source for this change.
+
+Each manifest needs `Assembly`, `FullClassName` and `AddInId`.
 
 ## Giving an AI the Revit API
 Autodesk's open-source [dll2llm](https://github.com/autodesk-platform-services/dll2llm) generates an Agent Skill
