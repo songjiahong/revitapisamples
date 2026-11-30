@@ -29,7 +29,7 @@ None of these has been modernised or verified yet. Order is a suggestion: short,
 
 | Legacy sample | Planned recipe | Notes |
 |---|---|---|
-| 2.2.ExportImport | `data-io/export-parameters-csv` | Only export exists despite the name; hard-coded path; CSV escaping is unit-testable |
+| 2.2.ExportImport | [`data-io/export-parameters-csv`](data-io/export-parameters-csv/RECIPE.md) | **First recipe, status `draft`**: core logic unit-tested, Revit side not built or run yet |
 | 1.9.RoomNumbering | `architecture/room-numbering-by-level` | Numbering logic is unit-testable |
 | 2.3.FamilyLoader | `families/load-family-symbol` | Remove hard-coded path and type name |
 | 1.7.GridCreation | `architecture/create-grids` | Units, grid naming, culture-safe parsing |

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Manifest for installing this add-in for yourself. Copy it, together with the built DLLs, to a folder of your choice,
+  then put THIS file in the per-user Addins folder for your Revit version (see docs/local-setup.md)
+  and replace the Assembly path below with the full path of ExportParametersCsv.Addin.dll.
+-->
+<RevitAddIns>
+  <AddIn Type="Command">
+    <Text>Export Parameters to CSV</Text>
+    <Description>Exports the parameters of the selected elements to a CSV file.</Description>
+    <Assembly>C:\Path\To\ExportParametersCsv.Addin.dll</Assembly>
+    <AddInId>e2aff3bd-bb54-4351-b9ba-ddf75bf5333f</AddInId>
+    <FullClassName>ExportParametersCsv.Addin.ExportSelectionCommand</FullClassName>
+    <VendorId>RAPP</VendorId>
+    <VendorDescription>revitapp.com</VendorDescription>
+  </AddIn>
+</RevitAddIns>

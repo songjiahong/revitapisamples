@@ -1,0 +1,41 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    NOT BUILT OR VERIFIED YET. Windows-only; needs a local Revit installation.
+
+    Build (note the trailing backslash):
+      dotnet build /p:RevitInstallDir="C:\Program Files\Autodesk\Revit 2027\"
+
+    TargetFramework: Autodesk's pages do not spell out the exact value. For Revit 2027 they say add-ins are built
+    with the .NET 10 SDK, so net10.0-windows is used as the default here. UNVERIFIED. Override with
+    /p:RevitTargetFramework=... if your Revit version needs something else (see docs/version-matrix.md).
+  -->
+  <PropertyGroup>
+    <TargetFramework Condition="'$(RevitTargetFramework)' == ''">net10.0-windows</TargetFramework>
+    <TargetFramework Condition="'$(RevitTargetFramework)' != ''">$(RevitTargetFramework)</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <RootNamespace>ExportParametersCsv.Addin</RootNamespace>
+    <AssemblyName>ExportParametersCsv.Addin</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="RevitAPI">
+      <HintPath>$(RevitInstallDir)RevitAPI.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="RevitAPIUI">
+      <HintPath>$(RevitInstallDir)RevitAPIUI.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <ProjectReference Include="..\ExportParametersCsv.Core\ExportParametersCsv.Core.csproj" />
+  </ItemGroup>
+
+  <!-- The repository-wide default RevitInstallDir points at Revit 2018 (legacy samples). Don't use it here. -->
+  <Target Name="RequireModernRevitInstallDir" BeforeTargets="ResolveAssemblyReferences" Condition="$(RevitInstallDir.Contains('Revit 2018'))">
+    <Error Text="Set RevitInstallDir to your Revit installation, e.g. /p:RevitInstallDir=&quot;C:\Program Files\Autodesk\Revit 2027\&quot;" />
+  </Target>
+
+</Project>

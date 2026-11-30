@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Pure logic: no reference to the Revit API, so it can be unit-tested anywhere.
+    netstandard2.0 is an engineering choice so one assembly can be referenced from
+    both .NET Framework and modern .NET add-in projects; it is not a statement by Autodesk.
+  -->
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <RootNamespace>ExportParametersCsv.Core</RootNamespace>
+    <AssemblyName>ExportParametersCsv.Core</AssemblyName>
+  </PropertyGroup>
+
+</Project>
