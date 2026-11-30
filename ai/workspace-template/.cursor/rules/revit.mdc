@@ -1,0 +1,5 @@
+---
+description: Revit add-in project rules
+alwaysApply: true
+---
+Read AGENTS.md in the project root and follow it.

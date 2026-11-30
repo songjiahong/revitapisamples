@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>Launcher.Core</RootNamespace>
+  </PropertyGroup>
+
+  <!-- The workspace template lives in ai/workspace-template and is embedded as an offline fallback. -->
+  <ItemGroup>
+    <EmbeddedResource Include="..\..\..\..\ai\workspace-template\**\*" LogicalName="template/%(RecursiveDir)%(Filename)%(Extension)" />
+  </ItemGroup>
+
+</Project>

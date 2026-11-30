@@ -19,3 +19,6 @@ shared/Common/Release/
 
 # api-ledger: downloaded index files (regenerate with `api_ledger.py fetch`)
 tools/api-ledger/.cache/
+
+# Revit AI Launcher release output
+tools/launcher/dist/

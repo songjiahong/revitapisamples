@@ -1,0 +1,45 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Created by the Revit AI Launcher. NOT VERIFIED IN REVIT.
+    Build with: .revitai\revitai.cmd build   (it passes RevitYear and RevitInstallDir for you)
+    The exact TargetFramework values are unverified; override with /p:RevitTargetFramework=... if needed.
+  -->
+  <PropertyGroup>
+    <RevitYear Condition="'$(RevitYear)' == ''">2026</RevitYear>
+    <RevitInstallDir Condition="'$(RevitInstallDir)' == ''">C:\Program Files\Autodesk\Revit $(RevitYear)</RevitInstallDir>
+    <RevitDir>$([MSBuild]::EnsureTrailingSlash('$(RevitInstallDir)'))</RevitDir>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <TargetFramework Condition="'$(RevitTargetFramework)' != ''">$(RevitTargetFramework)</TargetFramework>
+    <TargetFramework Condition="'$(RevitTargetFramework)' == '' And $(RevitYear) &lt;= 2024">net48</TargetFramework>
+    <TargetFramework Condition="'$(RevitTargetFramework)' == '' And $(RevitYear) &gt; 2024 And $(RevitYear) &lt;= 2026">net8.0-windows</TargetFramework>
+    <TargetFramework Condition="'$(RevitTargetFramework)' == '' And $(RevitYear) &gt; 2026">net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <RootNamespace>{{NAME}}</RootNamespace>
+    <AssemblyName>{{NAME}}</AssemblyName>
+    <DefineConstants Condition="$(RevitYear) &gt;= 2024">$(DefineConstants);REVIT2024_OR_GREATER</DefineConstants>
+    <DefineConstants>$(DefineConstants);REVIT$(RevitYear)</DefineConstants>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="RevitAPI">
+      <HintPath>$(RevitDir)RevitAPI.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="RevitAPIUI">
+      <HintPath>$(RevitDir)RevitAPIUI.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <!-- .NET Framework reference assemblies, so net48 builds without Visual Studio's developer pack. -->
+  <ItemGroup Condition="'$(TargetFramework)' == 'net48'">
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+  </ItemGroup>
+
+</Project>
