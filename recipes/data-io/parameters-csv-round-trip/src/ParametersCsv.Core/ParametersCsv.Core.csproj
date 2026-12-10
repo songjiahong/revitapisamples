@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Pure logic: no Revit API reference, so it is unit-tested anywhere. netstandard2.0 is an engineering choice. -->
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <RootNamespace>ParametersCsv.Core</RootNamespace>
+    <AssemblyName>ParametersCsv.Core</AssemblyName>
+  </PropertyGroup>
+
+</Project>

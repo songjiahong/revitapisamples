@@ -1,5 +1,9 @@
 # project
 
-Worksharing, linked models, batch processing of external files.
+Worksharing, linked models, auditing, batch processing of external files.
 
-Status: no recipes yet. See [recipes/README.md](../README.md) for the migration backlog.
+| Recipe | Status |
+|---|---|
+| [model-audit-report](model-audit-report/RECIPE.md) | draft: Revit side not built or run yet |
+
+See [recipes/README.md](../README.md) for the migration backlog.

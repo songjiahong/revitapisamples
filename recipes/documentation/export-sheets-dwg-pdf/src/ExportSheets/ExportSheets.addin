@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Manifest for installing this add-in for yourself. Put THIS file in the per-user Addins folder for your Revit version
+  (see docs/local-setup.md) and replace each Assembly path with the full path of the built DLL.
+-->
+<RevitAddIns>
+  <AddIn Type="Command">
+    <Text>Export Sheets</Text>
+    <Description>Exports printable sheets to DWG and PDF.</Description>
+    <Assembly>C:\Path\To\ExportSheets.dll</Assembly>
+    <AddInId>de9f9dfc-b320-463c-8adf-43b0c4efd5c4</AddInId>
+    <FullClassName>ExportSheets.ExportSheetsCommand</FullClassName>
+    <VendorId>RAPP</VendorId>
+    <VendorDescription>revitapp.com</VendorDescription>
+  </AddIn>
+</RevitAddIns>

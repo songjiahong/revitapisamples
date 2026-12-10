@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Manifest for installing this add-in for yourself. Put THIS file in the per-user Addins folder for your Revit version
+  (see docs/local-setup.md) and replace each Assembly path with the full path of the built DLL.
+-->
+<RevitAddIns>
+  <AddIn Type="Command">
+    <Text>Grids to 2D</Text>
+    <Description>Switches all grid ends in the active view to 2D extents.</Description>
+    <Assembly>C:\Path\To\GridsTo2D.dll</Assembly>
+    <AddInId>6c51ec43-acea-4f51-a944-bdae209e0937</AddInId>
+    <FullClassName>GridsTo2D.GridsTo2DCommand</FullClassName>
+    <VendorId>RAPP</VendorId>
+    <VendorDescription>revitapp.com</VendorDescription>
+  </AddIn>
+</RevitAddIns>

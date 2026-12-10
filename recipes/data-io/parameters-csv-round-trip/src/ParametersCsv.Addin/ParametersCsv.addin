@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Manifest for installing this add-in for yourself. Put THIS file in the per-user Addins folder for your Revit version
+  (see docs/local-setup.md) and replace each Assembly path with the full path of the built DLL.
+-->
+<RevitAddIns>
+  <AddIn Type="Command">
+    <Text>Parameters: Export CSV</Text>
+    <Description>Exports parameter values to a CSV file.</Description>
+    <Assembly>C:\Path\To\ParametersCsv.Addin.dll</Assembly>
+    <AddInId>8601d5b1-72f0-443e-9da7-c7b9ee24364d</AddInId>
+    <FullClassName>ParametersCsv.Addin.ExportCommand</FullClassName>
+    <VendorId>RAPP</VendorId>
+    <VendorDescription>revitapp.com</VendorDescription>
+  </AddIn>
+  <AddIn Type="Command">
+    <Text>Parameters: Import CSV</Text>
+    <Description>Previews and applies parameter values from a CSV file.</Description>
+    <Assembly>C:\Path\To\ParametersCsv.Addin.dll</Assembly>
+    <AddInId>63fe4a8e-ae61-423f-8eab-6666e6943ace</AddInId>
+    <FullClassName>ParametersCsv.Addin.ImportCommand</FullClassName>
+    <VendorId>RAPP</VendorId>
+    <VendorDescription>revitapp.com</VendorDescription>
+  </AddIn>
+</RevitAddIns>

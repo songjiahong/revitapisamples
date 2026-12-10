@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Manifest for installing this add-in for yourself. Put THIS file in the per-user Addins folder for your Revit version
+  (see docs/local-setup.md) and replace each Assembly path with the full path of the built DLL.
+-->
+<RevitAddIns>
+  <AddIn Type="Command">
+    <Text>Model Audit</Text>
+    <Description>Writes warnings, empty parameters and naming problems to a CSV.</Description>
+    <Assembly>C:\Path\To\ModelAudit.dll</Assembly>
+    <AddInId>21e1c45f-df60-4060-8dbd-6618e24b61cd</AddInId>
+    <FullClassName>ModelAudit.AuditModelCommand</FullClassName>
+    <VendorId>RAPP</VendorId>
+    <VendorDescription>revitapp.com</VendorDescription>
+  </AddIn>
+</RevitAddIns>
