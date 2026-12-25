@@ -18,8 +18,11 @@ namespace ParametersCsv.Addin
                 foreach (ChangeRow c in changes)
                 {
                     Element e = doc.GetElement(c.UniqueId);   // GetElement(string uniqueId): confirm the overload in your Revit version
-                    Parameter p = e == null ? null : e.LookupParameter(c.ParameterName);
-                    if (p == null) { skipped++; problems.Add(c.UniqueId + ": no such element or parameter"); continue; }
+                    // LookupParameter would silently return one of several parameters with the same name.
+                    IList<Parameter> found = e == null ? new List<Parameter>() : e.GetParameters(c.ParameterName);
+                    if (found.Count == 0) { skipped++; problems.Add(c.UniqueId + ": no such element or parameter"); continue; }
+                    if (found.Count > 1) { skipped++; problems.Add(c.UniqueId + ": several parameters are called " + c.ParameterName); continue; }
+                    Parameter p = found[0];
                     if (p.IsReadOnly) { skipped++; problems.Add(c.UniqueId + ": " + c.ParameterName + " is read-only"); continue; }
 
                     string current = (p.StorageType == StorageType.String ? p.AsString() : p.AsValueString()) ?? "";   // never filled in = null, empty in the CSV

@@ -36,6 +36,8 @@ Not for ElementId-type parameters (skipped).
 - Match by `UniqueId` (a string, unique across projects). `ElementId` values can change during a session.
 - Measured values are exported with `AsValueString()` and imported with `Parameter.SetValueString(string)`, so units are Revit's own.
 - Check `IsReadOnly` before setting; `Set` throws `InvalidOperationException` for read-only parameters.
+- An element can have several parameters with the same name. The import uses `GetParameters(name)` and skips and reports such rows;
+  the export uses `LookupParameter(name)`, which returns only one of them.
 - The preview runs the same code inside a transaction that is rolled back.
 - Workshared models: elements must be owned/checked out. This recipe does not check them out.
 
@@ -69,6 +71,7 @@ Revit asks about each unsigned add-in when it starts; check the location shown b
 - The reference page for `Document.GetElement(string)` was not read; check the overload.
 - What `Set` does for a wrong storage type (not documented in pages read). `AsValueString()` for Yes/No integer parameters.
 - Excel may alter long numbers and dates, and treat cells starting with `=`, `+`, `-`, `@` as formulas (general spreadsheet behaviour).
+- The import of a row whose parameter name exists more than once: the code compiles, but this case has not been run in Revit.
 - Behaviour in Revit 2027 (2026 reference read).
 
 ## Sources
