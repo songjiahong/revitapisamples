@@ -2,25 +2,38 @@ using System.Text.RegularExpressions;
 
 namespace Launcher.Core;
 
-/// <summary>Build settings for one Revit release. The target frameworks are UNVERIFIED (see docs/version-matrix.md).</summary>
+/// <summary>Build settings for one installed Revit (see docs/version-matrix.md). The workspace template's csproj applies the same rule.</summary>
 public sealed record RevitRelease(int Year, string TargetFramework, int RequiredSdkMajor)
 {
     public const int MinYear = 2021;
 
     public static bool IsSupported(int year) => year >= MinYear;
 
-    public static RevitRelease For(int year) => year switch
+    /// <summary>
+    /// Revit 2025 and 2026 started on .NET 8 and moved to .NET 10 with the 2025.5 and 2026.5 updates, so for those
+    /// two the year alone does not decide: <paramref name="onNet10"/> says what the installed Revit runs on.
+    /// </summary>
+    public static RevitRelease For(int year, bool onNet10) => year switch
     {
         <= 2024 => new RevitRelease(year, "net48", 8),
-        <= 2026 => new RevitRelease(year, "net8.0-windows", 8),
+        <= 2026 when !onNet10 => new RevitRelease(year, "net8.0-windows", 8),
         _ => new RevitRelease(year, "net10.0-windows", 10),
     };
+
+    public static RevitRelease For(int year, string installDir) => For(year, RunsOnNet10(installDir));
+
+    /// <summary>Reads RevitAPI.runtimeconfig.json, which Revit 2025 and later have next to RevitAPI.dll. False when it is missing.</summary>
+    public static bool RunsOnNet10(string installDir)
+    {
+        string file = Path.Combine(installDir, "RevitAPI.runtimeconfig.json");
+        return File.Exists(file) && File.ReadAllText(file).Contains("net10.0", StringComparison.Ordinal);
+    }
 }
 
 /// <summary>A Revit installation found on this machine. <see cref="InstallDir"/> has no trailing separator.</summary>
 public sealed record InstalledRevit(int Year, string InstallDir)
 {
-    public RevitRelease Release => RevitRelease.For(Year);
+    public RevitRelease Release => RevitRelease.For(Year, InstallDir);
     public bool Supported => RevitRelease.IsSupported(Year);
     public string Label => $"Revit {Year}";
 }

@@ -8,16 +8,38 @@ namespace Launcher.Core.Tests;
 public class RevitTests
 {
     [Theory]
-    [InlineData(2021, "net48", 8)]
-    [InlineData(2024, "net48", 8)]
-    [InlineData(2025, "net8.0-windows", 8)]
-    [InlineData(2026, "net8.0-windows", 8)]
-    [InlineData(2027, "net10.0-windows", 10)]
-    public void Release_maps_year_to_framework(int year, string tfm, int sdk)
+    [InlineData(2021, false, "net48", 8)]
+    [InlineData(2024, false, "net48", 8)]
+    [InlineData(2025, false, "net8.0-windows", 8)]
+    [InlineData(2025, true, "net10.0-windows", 10)]
+    [InlineData(2026, false, "net8.0-windows", 8)]
+    [InlineData(2026, true, "net10.0-windows", 10)]
+    [InlineData(2027, false, "net10.0-windows", 10)]
+    [InlineData(2027, true, "net10.0-windows", 10)]
+    public void Release_maps_year_and_runtime_to_framework(int year, bool onNet10, string tfm, int sdk)
     {
-        RevitRelease r = RevitRelease.For(year);
+        RevitRelease r = RevitRelease.For(year, onNet10);
         Assert.Equal(tfm, r.TargetFramework);
         Assert.Equal(sdk, r.RequiredSdkMajor);
+    }
+
+    [Theory]
+    [InlineData("net10.0", "net10.0-windows")]
+    [InlineData("net8.0", "net8.0-windows")]
+    [InlineData(null, "net8.0-windows")]   // no runtimeconfig file
+    public void Release_reads_the_runtime_of_the_installed_revit(string? runtime, string tfm)
+    {
+        string dir = Directory.CreateTempSubdirectory().FullName;
+        try
+        {
+            if (runtime != null)
+            {
+                File.WriteAllText(Path.Combine(dir, "RevitAPI.runtimeconfig.json"),
+                    "{ \"runtimeOptions\": { \"tfm\": \"" + runtime + "\" } }");
+            }
+            Assert.Equal(tfm, new InstalledRevit(2026, dir).Release.TargetFramework);
+        }
+        finally { Directory.Delete(dir, true); }
     }
 
     [Fact]
@@ -229,8 +251,9 @@ public class BuildTests
     {
         const string output = "8.0.406 [C:\\Program Files\\dotnet\\sdk]\r\n10.0.100 [C:\\Program Files\\dotnet\\sdk]\r\n";
         Assert.Equal(new[] { 8, 10 }, DotnetSdk.ParseMajors(output));
-        Assert.True(DotnetSdk.Satisfies(new[] { 8 }, RevitRelease.For(2026)));
-        Assert.False(DotnetSdk.Satisfies(new[] { 8 }, RevitRelease.For(2027)));
+        Assert.True(DotnetSdk.Satisfies(new[] { 8 }, RevitRelease.For(2026, onNet10: false)));
+        Assert.False(DotnetSdk.Satisfies(new[] { 8 }, RevitRelease.For(2026, onNet10: true)));
+        Assert.False(DotnetSdk.Satisfies(new[] { 8 }, RevitRelease.For(2027, onNet10: true)));
     }
 
     [Fact]

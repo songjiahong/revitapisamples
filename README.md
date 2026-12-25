@@ -3,8 +3,8 @@
 Practical recipes for building Autodesk Revit add-ins, and the knowledge an AI assistant needs to write them well.
 Covers **all Revit products** (Architecture, Structure, MEP), not only MEP.
 
-> Status: restructuring in progress. The original samples are preserved in [`legacy/`](legacy). Nothing in
-> `recipes/` or `ai/` has been verified in Revit yet.
+> Status: restructuring in progress. The original samples are preserved in [`legacy/`](legacy). The recipes
+> have been installed and run in Revit 2024.2 on a small test model only; each `RECIPE.md` states what was tested.
 
 ## Layout
 

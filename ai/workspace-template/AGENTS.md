@@ -8,16 +8,18 @@ These rules apply whichever AI tool or model you are.
 
 {{VERSIONS}}
 
-Build target (`TargetFramework`) per Revit version, chosen by `{{NAME}}.csproj` from `RevitYear`:
+Build target (`TargetFramework`) per Revit version, chosen by `{{NAME}}.csproj` from `RevitYear` and the installed Revit:
 
 | Revit | TargetFramework | Status |
 |---|---|---|
-| 2021 to 2024 | `net48` | Autodesk: 2024 and earlier use .NET Framework. The exact `net48` value is **unverified**. |
-| 2025, 2026 | `net8.0-windows` | Autodesk: .NET 8. The exact value is **unverified**. |
-| 2027 | `net10.0-windows` | Autodesk: build with .NET 10 SDK 10.0.100. |
+| 2021 to 2024 | `net48` | Autodesk: 2024 and earlier use .NET Framework. Builds against 2024; 2021 to 2023 not tried. |
+| 2025, 2026 before the .5 updates | `net8.0-windows` | Autodesk: .NET 8. Not tried here. |
+| 2025.5, 2026.5 and later updates | `net10.0-windows` | Autodesk: .NET 10. Builds; `net8.0-windows` fails with error CS1705. |
+| 2027 | `net10.0-windows` | Autodesk: build with .NET 10 SDK 10.0.100. Builds. |
 
-Revit 2025.5 and 2026.5 updates moved the runtime to .NET 10; Autodesk says there are no API changes and existing
-add-ins should keep working unless affected. Nothing here has been run in Revit yet.
+The project reads `RevitAPI.runtimeconfig.json` in the Revit folder to tell the two 2025/2026 cases apart; do not hard-code
+one of them. Error CS1705 about `System.Runtime` means the target framework is older than the installed Revit's .NET.
+A `net10.0-windows` build is not for a Revit that still runs on .NET 8. Nothing here has been run in Revit yet.
 
 ## How to work with this user
 

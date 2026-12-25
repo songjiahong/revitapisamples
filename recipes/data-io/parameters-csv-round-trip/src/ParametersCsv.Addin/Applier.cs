@@ -22,7 +22,7 @@ namespace ParametersCsv.Addin
                     if (p == null) { skipped++; problems.Add(c.UniqueId + ": no such element or parameter"); continue; }
                     if (p.IsReadOnly) { skipped++; problems.Add(c.UniqueId + ": " + c.ParameterName + " is read-only"); continue; }
 
-                    string current = p.StorageType == StorageType.String ? p.AsString() : p.AsValueString();
+                    string current = (p.StorageType == StorageType.String ? p.AsString() : p.AsValueString()) ?? "";   // never filled in = null, empty in the CSV
                     if (current == c.Text) { same++; continue; }
 
                     bool set = false;

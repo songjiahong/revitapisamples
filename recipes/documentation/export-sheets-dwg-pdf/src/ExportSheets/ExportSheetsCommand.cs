@@ -53,9 +53,10 @@ namespace ExportSheets
             {
                 // Empty name = automatic file naming (null is not allowed).
                 bool dwgOk = doc.Export(folder, "", sheets, dwg);
-                // PDF has no file-name parameter; PDFExportOptions.FileName/Combine control naming.
+                // One PDF with all sheets. Combine is true by default, and then FileName must be set or the call throws.
+                // With Combine = false, sheets with the same name can overwrite each other (default naming rule).
                 // It returns true only if every view exported.
-                bool pdfOk = doc.Export(folder, sheets, new PDFExportOptions());
+                bool pdfOk = doc.Export(folder, sheets, new PDFExportOptions { FileName = "Sheets" });
                 TaskDialog.Show("Export sheets",
                     "DWG: " + (dwgOk ? "ok" : "failed") + "\nPDF: " + (pdfOk ? "ok" : "failed") + "\n" + folder);
                 return Result.Succeeded;

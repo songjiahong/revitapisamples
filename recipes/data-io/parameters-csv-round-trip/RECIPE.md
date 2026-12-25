@@ -1,14 +1,14 @@
 ---
 id: parameters-csv-round-trip
 title: Export parameters to CSV, edit in Excel, import back with a preview
-status: draft                        # Revit-facing code has NOT been built or run
+status: draft                        # Compiles for 2024, 2025.5, 2026.5, 2027; installed with the .addin file and run in Revit 2024.2 (24.2.10.64) on a small test model, 2026-12-25. Not run in 2025-2027; Verify steps not all done
 topic: data-io
 revit_products: [all]
 risk: modifies-model
 applies_to:
   - revit: "2024 and later (uses ElementId.Value)"
     runtime: ".NET 10 for 2027 (Autodesk: build with SDK 10.0.100)"
-    target_framework: unknown        # net10.0-windows is the project default, UNVERIFIED
+    target_framework: "net48 (2024), net10.0-windows (2025.5, 2026.5, 2027)"   # compiled, not run
 verified_on:
   revit_build: ""
   date: ""
@@ -46,12 +46,15 @@ Not for ElementId-type parameters (skipped).
 ## Build and install
 Prerequisites: Windows, Revit 2024 or later, the matching .NET SDK (Revit 2027: SDK 10.0.100).
 1. From `src/ParametersCsv.Addin`: `dotnet build /p:RevitInstallDir="C:\Program Files\Autodesk\Revit 2027\"` (adjust path and year).
+   For Revit 2024 also add `/p:RevitTargetFramework=net48`; for 2025 or 2026 without the .5 update `/p:RevitTargetFramework=net8.0-windows`.
+   Without it the build succeeds, but Revit cannot load the DLL (see `docs/version-matrix.md`).
 2. Edit the `.addin` file: set each `<Assembly>` to the full path of the built DLL (keep any `*.Core.dll` next to it),
    then copy the `.addin` to your per-user Addins folder (see `docs/local-setup.md`). Start Revit.
 3. The command is under **Add-Ins > External Tools**.
 If the build fails, start with the members listed under "Not confirmed" and fix them against the API reference for your version.
 
-Nothing here has been built or run in Revit. Run it on a **copy** of a project first.
+Installed and run this way in Revit 2024.2 on 2026-12-25, on a small test model. Run it on a **copy** of a project first.
+Revit asks about each unsigned add-in when it starts; check the location shown before you load it.
 
 ## Verify in Revit
 1. Export a few doors with Mark and Comments. Change two marks in Excel, save as CSV (UTF-8).

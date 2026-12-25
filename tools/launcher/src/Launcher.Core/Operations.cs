@@ -33,7 +33,7 @@ public static class Operations
         IReadOnlyList<int> sdks = await DotnetSdk.InstalledMajorsAsync();
         foreach (ConfigVersion v in versions)
         {
-            RevitRelease release = RevitRelease.For(v.Year);
+            RevitRelease release = RevitRelease.For(v.Year, v.InstallDir);
             if (!DotnetSdk.Satisfies(sdks, release))
             {
                 results.Add(new OperationOutcome(v.Year, false,

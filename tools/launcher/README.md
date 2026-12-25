@@ -44,7 +44,10 @@ Windows SmartScreen will warn about an unsigned exe; sign it before wide distrib
 
 - [ ] Wizard starts; installed Revit versions are listed; "somewhere else" works.
 - [ ] Project is created; `.revitai\revitai.cmd status` runs and reports the SDK and `RevitAPI.dll`.
-- [ ] `build` succeeds for each of: a .NET Framework year (<= 2024), 2025/2026, 2027. **The `TargetFramework` values are unverified**; if one fails, correct `RevitRelease.For` and the template csproj.
+- [ ] `build` succeeds for each of: a .NET Framework year (<= 2024), 2025/2026, 2027. For 2025/2026 the installed
+  `RevitAPI.runtimeconfig.json` decides between .NET 8 and .NET 10; `RevitRelease.For` and the template csproj hold the same
+  rule, so change both together. The template compiles against 2024, 2025.5, 2026.5 and 2027
+  ([version matrix](../../docs/version-matrix.md)); 2025/2026 on .NET 8 are not tried.
 - [ ] Does a build targeting .NET 8 load on Revit 2025.5 / 2026.5 (.NET 10 runtime)?
 - [ ] `install`: which per-user folder does Revit read, `Addins\2026` or `Addins\Revit 2026` (and the 2027 path)? The installer uses an existing folder, else the plain year.
 - [ ] After a restart the command appears under Add-Ins > External Tools; Revit's first-load security prompt wording.

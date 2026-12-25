@@ -13,6 +13,11 @@ Override it without editing any project (note the trailing backslash):
 > The legacy samples are old-style projects. Whether they pick up `Directory.Build.props` automatically has not
 > been tested on Windows yet.
 
+## Revit 2025 and 2026: check the sub-version
+The year is not enough for these two. Before the 2025.5 and 2026.5 updates they run on .NET 8 (`net8.0-windows`); from those
+updates on they run on .NET 10 (`net10.0-windows`), and a `net8.0-windows` project stops with error CS1705. Look at the file
+version of `Revit.exe` (Properties > Details): 25.5 / 26.5 or higher means .NET 10. Details: [version-matrix.md](version-matrix.md).
+
 ## Installing an add-in for yourself
 Revit reads `.addin` manifests from two kinds of folder and loads both together in alphabetical order; if a per-user
 and an all-users manifest share a file name, the all-users one is ignored. As printed on Autodesk's Revit 2026

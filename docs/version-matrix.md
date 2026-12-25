@@ -1,6 +1,7 @@
 # Version matrix
 
-Every row is tagged **[official]** (read directly on an Autodesk page) or **[unverified]**.
+Every row is tagged **[official]** (read directly on an Autodesk page), **[built]** (compiled here against that installed
+Revit, not run in it) or **[unverified]**.
 Facts here follow [source-policy.md](source-policy.md). Last checked: 2026-11-30.
 
 | Revit | Runtime | Source |
@@ -14,6 +15,23 @@ Autodesk's developer blog says the .NET 10 update for 2025/2026 has **no API cha
 "should continue to work" unless affected by .NET 10 breaking changes, in which case they must be recompiled and
 retargeted ([source](https://blog.autodesk.io/autodesk-desktop-products-2025-2026-net-10-updates/)).
 
+## Target framework per installed Revit
+
+Built on 2026-12-25 with .NET SDK 11.0.101: the five recipes, the C# in the Learn guides and the AI workspace template.
+
+| Installed Revit | `TargetFramework` | Result |
+|---|---|---|
+| 2024 (24.2.10.64) | `net48` | compiles **[built]** |
+| 2025.5 (25.5.0.57) | `net10.0-windows` | compiles; `net8.0-windows` fails with CS1705 **[built]** |
+| 2026.5 (26.5.10.38) | `net10.0-windows` | compiles; `net8.0-windows` fails with CS1705 **[built]** |
+| 2027 (27.4.0.31) | `net10.0-windows` | compiles **[built]** |
+| 2025 and 2026 before the .5 updates | `net8.0-windows` | **[unverified]**: no such installation here |
+
+CS1705 appears because `RevitAPI.dll` of the updated versions references `System.Runtime` 10.0. For 2025 and 2026 the year
+alone therefore does not decide. `RevitAPI.runtimeconfig.json`, next to `RevitAPI.dll`, names the runtime (`net10.0` in all
+three installations above); the workspace template and the launcher read it, and use .NET 8 for 2025/2026 when the file is
+missing or names another runtime. Autodesk does not document this file for the purpose.
+
 ## Add-in manifest locations
 
 | Revit | Locations | Source |
@@ -23,7 +41,8 @@ retargeted ([source](https://blog.autodesk.io/autodesk-desktop-products-2025-202
 
 ## Not yet verified (do not rely on these)
 
-- The correct `TargetFramework` value for each version (Autodesk's pages do not spell it out).
+- `net8.0-windows` for 2025 and 2026 before the .5 updates, and whether their `RevitAPI.runtimeconfig.json` says `net8.0`.
+- That add-ins built as in the table above also load and run (they were only compiled).
 - Whether an add-in built for .NET 8 loads on Revit 2025.5 / 2026.5 (Autodesk says "should continue to work"; no guarantee is stated).
 - The per-user `.addin` folder for Revit 2027 (Autodesk says it is still supported but does not print the path).
 - The exact spelling of the year folder (`Revit 2026` on Autodesk's 2026 page, `20XX` in the 2027 post, a `{{RelYear}}` placeholder in the Hello World walkthrough).

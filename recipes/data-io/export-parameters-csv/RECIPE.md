@@ -1,20 +1,20 @@
 ---
 id: export-parameters-csv
 title: Export the parameters of the selected elements to a CSV file
-status: draft                        # Core logic is unit-tested; the Revit side has NOT been built or run yet
+status: draft                        # Compiles for 2024, 2025.5, 2026.5, 2027; installed with the .addin file and run in Revit 2024.2 (24.2.10.64) on a small test model, 2026-12-25. Not run in 2025-2027; Verify steps not all done
 topic: data-io
 revit_products: [all]
 risk: read-only                      # reads the model; writes one file at a path the user chooses
 applies_to:
   - revit: "2025.5"
     runtime: ".NET 10"
-    target_framework: unknown
+    target_framework: net10.0-windows
   - revit: "2026.5"
     runtime: ".NET 10"
-    target_framework: unknown
+    target_framework: net10.0-windows
   - revit: "2027"
     runtime: ".NET 10"
-    target_framework: unknown
+    target_framework: net10.0-windows
 verified_on:
   revit_build: ""                    # empty until the Verify steps below have been run in real Revit
   date: ""
@@ -89,6 +89,8 @@ Prerequisites: Windows, a Revit version listed in `applies_to`, the .NET 10 SDK 
 are built with SDK 10.0.100).
 1. Build: from `src/ExportParametersCsv.Addin`, run
    `dotnet build /p:RevitInstallDir="C:\Program Files\Autodesk\Revit 2027\"` (adjust the path and version).
+   For Revit 2024 also add `/p:RevitTargetFramework=net48`; for 2025 or 2026 without the .5 update `/p:RevitTargetFramework=net8.0-windows`.
+   Without it the build succeeds, but Revit cannot load the DLL (see `docs/version-matrix.md`).
 2. Install: copy the `.addin` template to your per-user Addins folder (see `docs/local-setup.md`), set `Assembly` to the full
    path of `ExportParametersCsv.Addin.dll`, and keep `ExportParametersCsv.Core.dll` next to it. Start Revit.
 3. Open a model that has walls and at least one element with a comma or a double quote in its name (rename one if needed).
@@ -111,11 +113,11 @@ These tests do not need Revit and say nothing about the Revit-facing code.
 
 ## 9. Version notes
 - `ElementId.Value` (64-bit) exists in the 2026 reference and is the replacement for `IntegerValue` from the Revit 2024 API.
-- Not documented by Autodesk (in the pages read): the exact `TargetFramework` for each Revit version, and whether
-  `Element.Parameters` includes type parameters.
+- Not documented by Autodesk (in the pages read): the exact `TargetFramework` for each Revit version (what compiles is in
+  `docs/version-matrix.md`), and whether `Element.Parameters` includes type parameters.
 - Not checked against Autodesk's documentation for this recipe: `UIDocument.Selection.GetElementIds()` and
-  `[Transaction(TransactionMode.Manual)]` on a read-only command. If the add-in does not compile, start there.
-- Core targets `netstandard2.0` as an engineering choice; the add-in project defaults to `net10.0-windows` (unverified).
+  `[Transaction(TransactionMode.Manual)]` on a read-only command. Both compile.
+- Core targets `netstandard2.0` as an engineering choice; the add-in project defaults to `net10.0-windows` (compiles against 2025.5, 2026.5 and 2027; use `net48` for 2024).
 
 ## 10. Sources
 Official:

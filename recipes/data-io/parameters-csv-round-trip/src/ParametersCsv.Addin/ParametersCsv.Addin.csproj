@@ -1,14 +1,13 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <!--
-    NOT BUILT OR VERIFIED YET. Windows-only; needs a local Revit installation.
+    Compiles against Revit 2024, 2025.5, 2026.5 and 2027; installed and run in Revit 2024.2 only. Windows-only; needs a local Revit.
 
     Build (note the trailing backslash):
       dotnet build /p:RevitInstallDir="C:\Program Files\Autodesk\Revit 2027\"
 
-    TargetFramework: Autodesk's pages do not spell out the exact value. For Revit 2027 they say add-ins are built
-    with the .NET 10 SDK, so net10.0-windows is the default here. UNVERIFIED. Override with
-    /p:RevitTargetFramework=... for another Revit version (see docs/version-matrix.md).
+    TargetFramework: net10.0-windows, the default here, is right for Revit 2025.5, 2026.5 and 2027. For Revit 2024 add
+    /p:RevitTargetFramework=net48; for 2025 or 2026 without the .5 update net8.0-windows (see docs/version-matrix.md).
     This code uses ElementId.Value (64-bit), so it targets Revit 2024 and later.
   -->
   <PropertyGroup>

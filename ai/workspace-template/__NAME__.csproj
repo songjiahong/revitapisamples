@@ -1,21 +1,25 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <!--
-    Created by the Revit AI Launcher. NOT VERIFIED IN REVIT.
+    Created by the Revit AI Launcher. Builds against Revit 2024, 2025.5, 2026.5 and 2027; NOT RUN IN REVIT yet.
     Build with: .revitai\revitai.cmd build   (it passes RevitYear and RevitInstallDir for you)
-    The exact TargetFramework values are unverified; override with /p:RevitTargetFramework=... if needed.
+    Revit 2025 and 2026 started on .NET 8 and moved to .NET 10 with the 2025.5 and 2026.5 updates. The installed
+    RevitAPI.runtimeconfig.json says which one this machine has. Override with /p:RevitTargetFramework=... if needed.
   -->
   <PropertyGroup>
     <RevitYear Condition="'$(RevitYear)' == ''">2026</RevitYear>
     <RevitInstallDir Condition="'$(RevitInstallDir)' == ''">C:\Program Files\Autodesk\Revit $(RevitYear)</RevitInstallDir>
     <RevitDir>$([MSBuild]::EnsureTrailingSlash('$(RevitInstallDir)'))</RevitDir>
+    <RevitRuntimeConfig>$(RevitDir)RevitAPI.runtimeconfig.json</RevitRuntimeConfig>
+    <RevitOnNet10 Condition="$(RevitYear) &gt; 2026">true</RevitOnNet10>
+    <RevitOnNet10 Condition="'$(RevitOnNet10)' == '' And Exists('$(RevitRuntimeConfig)')">$([System.IO.File]::ReadAllText('$(RevitRuntimeConfig)').Contains('net10.0'))</RevitOnNet10>
   </PropertyGroup>
 
   <PropertyGroup>
     <TargetFramework Condition="'$(RevitTargetFramework)' != ''">$(RevitTargetFramework)</TargetFramework>
     <TargetFramework Condition="'$(RevitTargetFramework)' == '' And $(RevitYear) &lt;= 2024">net48</TargetFramework>
-    <TargetFramework Condition="'$(RevitTargetFramework)' == '' And $(RevitYear) &gt; 2024 And $(RevitYear) &lt;= 2026">net8.0-windows</TargetFramework>
-    <TargetFramework Condition="'$(RevitTargetFramework)' == '' And $(RevitYear) &gt; 2026">net10.0-windows</TargetFramework>
+    <TargetFramework Condition="'$(RevitTargetFramework)' == '' And $(RevitYear) &gt; 2024 And '$(RevitOnNet10)' == 'true'">net10.0-windows</TargetFramework>
+    <TargetFramework Condition="'$(RevitTargetFramework)' == '' And $(RevitYear) &gt; 2024 And '$(RevitOnNet10)' != 'true'">net8.0-windows</TargetFramework>
     <UseWPF>true</UseWPF>
     <LangVersion>latest</LangVersion>
     <Nullable>disable</Nullable>

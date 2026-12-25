@@ -24,7 +24,7 @@ switch (command)
         Console.WriteLine(".NET SDK majors found: " + (sdks.Count == 0 ? "none" : string.Join(", ", sdks)));
         foreach (ConfigVersion v in config.Versions)
         {
-            RevitRelease r = RevitRelease.For(v.Year);
+            RevitRelease r = RevitRelease.For(v.Year, v.InstallDir);
             bool api = File.Exists(Path.Combine(v.InstallDir, "RevitAPI.dll"));
             Console.WriteLine($"Revit {v.Year}: {r.TargetFramework}, needs SDK {r.RequiredSdkMajor}+, {(DotnetSdk.Satisfies(sdks, r) ? "SDK ok" : "SDK MISSING")}, {(api ? "RevitAPI.dll found" : "RevitAPI.dll MISSING")}");
         }
