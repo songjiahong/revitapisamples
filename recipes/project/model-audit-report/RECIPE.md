@@ -1,14 +1,14 @@
 ---
 id: model-audit-report
 title: Read-only model audit: warnings, empty parameters, family naming, as one CSV
-status: draft                        # Compiles for 2024, 2025.5, 2026.5, 2027; installed with the .addin file and run in Revit 2024.2 (24.2.10.64) on a small test model, 2026-12-25. Not run in 2025-2027; Verify steps not all done
+status: draft                        # Compiles for 2024, 2025.5, 2026.5, 2027; installed with the .addin file and run on a small test model in Revit 2024.2 (24.2.10.64, 2026-12-25), 2025.5 (25.5.0.57), 2026.5 (26.5.10.38) and 2027.4 (27.4.0.31, all 2026-12-28). Verify steps not all done
 topic: project
 revit_products: [all]
 risk: read-only
 applies_to:
   - revit: "2024 and later (uses ElementId.Value)"
     runtime: ".NET 10 for 2027 (Autodesk: build with SDK 10.0.100)"
-    target_framework: "net48 (2024), net10.0-windows (2025.5, 2026.5, 2027)"   # compiled, not run
+    target_framework: "net48 (2024), net10.0-windows (2025.5, 2026.5, 2027)"   # compiled and run
 verified_on:
   revit_build: ""
   date: ""
@@ -52,7 +52,7 @@ Prerequisites: Windows, Revit 2024 or later, the matching .NET SDK (Revit 2027: 
 3. The command is under **Add-Ins > External Tools**.
 If the build fails, start with the members listed under "Not confirmed" and fix them against the API reference for your version.
 
-Installed and run this way in Revit 2024.2 on 2026-12-25, on a small test model. Run it on a **copy** of a project first.
+Installed and run this way on a small test model: Revit 2024.2 on 2026-12-25; 2025.5, 2026.5 and 2027.4 on 2026-12-28. Run it on a **copy** of a project first.
 Revit asks about each unsigned add-in when it starts; check the location shown before you load it.
 
 ## Verify in Revit

@@ -77,12 +77,31 @@ public class RevitTests
 public class AddinTests
 {
     [Fact]
-    public void UserFolder_prefers_existing_folder_spelling()
+    public void UserFolder_is_the_plain_year() =>
+        Assert.Equal(Path.Combine("ad", "Autodesk", "Revit", "Addins", "2026"), AddinFolders.UserFolder(2026, "ad"));
+
+    [Theory]
+    [InlineData("class A : IExternalCommand {}", "class A : IExternalCommand {}")]
+    [InlineData("```csharp\nclass A : IExternalCommand {}\n```", "class A : IExternalCommand {}")]
+    [InlineData("Here is the code:\r\n```csharp\r\nclass A : IExternalCommand {}\r\n```\r\nBuild it now.", "class A : IExternalCommand {}")]
+    [InlineData("```\ndotnet build\n```\n```csharp\nclass A : IExternalCommand {}\n```", "class A : IExternalCommand {}")]
+    [InlineData("```csharp\nclass A : IExternalCommand {}", "class A : IExternalCommand {}")]
+    public void PastedCode_keeps_only_the_command(string text, string code) => Assert.Equal(code, PastedCode.Extract(text));
+
+    [Fact]
+    public void Create_refuses_a_folder_that_holds_another_project()
     {
-        string b = Path.Combine("ad", "Autodesk", "Revit", "Addins");
-        Assert.Equal(Path.Combine(b, "Revit 2026"), AddinFolders.UserFolder(2026, "ad", p => p.EndsWith("Revit 2026")));
-        Assert.Equal(Path.Combine(b, "2026"), AddinFolders.UserFolder(2026, "ad", p => p.EndsWith("2026") && !p.Contains("Revit 2026")));
-        Assert.Equal(Path.Combine(b, "2026"), AddinFolders.UserFolder(2026, "ad", _ => false));
+        string dir = Directory.CreateTempSubdirectory().FullName;
+        try
+        {
+            var revit = new[] { new InstalledRevit(2026, "none") };
+            var template = new Dictionary<string, string> { ["__NAME__.csproj"] = "x" };
+            WorkspaceBuilder.Create(dir, "First", revit, template, null);
+            Assert.Contains("First", Assert.Throws<ArgumentException>(() => WorkspaceBuilder.Create(dir, "Second", revit, template, null)).Message);
+            Assert.False(File.Exists(Path.Combine(dir, "Second.csproj")));
+            Assert.Contains(WorkspaceConfig.FileName, WorkspaceBuilder.Create(dir, "First", revit, template, null).Skipped);
+        }
+        finally { Directory.Delete(dir, recursive: true); }
     }
 
     [Fact]

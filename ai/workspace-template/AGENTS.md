@@ -12,14 +12,15 @@ Build target (`TargetFramework`) per Revit version, chosen by `{{NAME}}.csproj` 
 
 | Revit | TargetFramework | Status |
 |---|---|---|
-| 2021 to 2024 | `net48` | Autodesk: 2024 and earlier use .NET Framework. Builds against 2024; 2021 to 2023 not tried. |
-| 2025, 2026 before the .5 updates | `net8.0-windows` | Autodesk: .NET 8. Not tried here. |
-| 2025.5, 2026.5 and later updates | `net10.0-windows` | Autodesk: .NET 10. Builds; `net8.0-windows` fails with error CS1705. |
-| 2027 | `net10.0-windows` | Autodesk: build with .NET 10 SDK 10.0.100. Builds. |
+| 2021 to 2024 | `net48` | Autodesk: 2024 and earlier use .NET Framework. Built and run in 2022, 2023 and 2024; 2021 not tried. |
+| 2025, 2026 before the .5 updates | `net8.0-windows` | Autodesk: .NET 8. The same settings built our samples; not run there. |
+| 2025.5, 2026.5 and later updates | `net10.0-windows` | Autodesk: .NET 10. Built and run; `net8.0-windows` fails with error CS1705. |
+| 2027 | `net10.0-windows` | Autodesk: build with .NET 10 SDK 10.0.100. Built and run (with SDK 11.0.101). |
 
 The project reads `RevitAPI.runtimeconfig.json` in the Revit folder to tell the two 2025/2026 cases apart; do not hard-code
 one of them. Error CS1705 about `System.Runtime` means the target framework is older than the installed Revit's .NET.
-A `net10.0-windows` build is not for a Revit that still runs on .NET 8. Nothing here has been run in Revit yet.
+A `net10.0-windows` build is not for a Revit that still runs on .NET 8. Only the starter command has been run in
+Revit; your own code still has to be tried there.
 
 ## How to work with this user
 

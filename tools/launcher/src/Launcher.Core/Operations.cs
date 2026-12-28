@@ -16,7 +16,7 @@ public static class Operations
     public static bool IsRevitRunning() => Process.GetProcessesByName("Revit").Length > 0;
 
     static string UserFolder(int year) => AddinFolders.UserFolder(year,
-        Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), Directory.Exists);
+        Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData));
 
     public static async Task<IReadOnlyList<OperationOutcome>> RunAsync(string workspace, WorkspaceConfig config,
         IReadOnlyCollection<int>? years, bool install, Action<string> log, CancellationToken ct = default)

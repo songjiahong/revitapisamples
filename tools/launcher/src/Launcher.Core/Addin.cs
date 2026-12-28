@@ -8,19 +8,11 @@ public sealed record AddinCommand(string ClassName, string Text, string Descript
 public static class AddinFolders
 {
     /// <summary>
-    /// Per-user Addins folder for one Revit year. Autodesk's pages spell the year folder both "2026" and "Revit 2026"
-    /// (UNVERIFIED which one Revit reads), so an existing folder wins; otherwise the plain year is created.
+    /// Per-user Addins folder for one Revit year. Autodesk's 2026 page spells it "Revit 2026", but Revit reads the
+    /// plain year (see docs/version-matrix.md), so a folder with the other spelling is never used.
     /// </summary>
-    public static string UserFolder(int year, string appData, Func<string, bool> directoryExists)
-    {
-        string baseDir = Path.Combine(appData, "Autodesk", "Revit", "Addins");
-        foreach (string name in new[] { year.ToString(), "Revit " + year })
-        {
-            string candidate = Path.Combine(baseDir, name);
-            if (directoryExists(candidate)) return candidate;
-        }
-        return Path.Combine(baseDir, year.ToString());
-    }
+    public static string UserFolder(int year, string appData) =>
+        Path.Combine(appData, "Autodesk", "Revit", "Addins", year.ToString());
 }
 
 public static class AddinManifest

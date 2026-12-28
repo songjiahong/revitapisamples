@@ -14,9 +14,13 @@ public sealed class VersionItem
     public bool IsChecked { get; set; }
     public bool Supported => Revit.Supported;
     public string Label => Revit.Supported ? Revit.Label : Revit.Label + " (older than 2021, not supported)";
+    public override string ToString() => Label; // read out by screen readers
 }
 
-public sealed record ToolInfo(string Name, string Tip, string? Url);
+public sealed record ToolInfo(string Name, string Tip, string? Url)
+{
+    public override string ToString() => Name; // read out by screen readers
+}
 
 public partial class MainWindow : Window
 {
@@ -170,6 +174,7 @@ public partial class MainWindow : Window
                 $"\n\nYou still need the .NET SDK {missing.Max(m => m.Release.RequiredSdkMajor)} (free) to build for Revit {string.Join(", ", missing.Select(m => m.Year))}: https://dotnet.microsoft.com/download";
             DoneText.Text = "Your project is ready in " + _workspace + "." + sdkNote +
                 "\n\nThe project was not run in Revit by this launcher. Try new add-ins on a copy of your model.";
+            ActionLog.Text = LogBox.Text; // the setup page is only visible for a moment
             ShowStep(4);
         }
         catch (Exception ex)
@@ -224,12 +229,7 @@ public partial class MainWindow : Window
 
     void PasteCode_Click(object sender, RoutedEventArgs e)
     {
-        string text = Clipboard.ContainsText() ? Clipboard.GetText().Trim() : "";
-        // Chat tools wrap code in ``` fences; keep only what is inside.
-        string[] lines = text.Split('\n').Select(l => l.TrimEnd('\r')).ToArray();
-        if (lines.Length > 1 && lines[0].StartsWith("```")) lines = lines.Skip(1).ToArray();
-        if (lines.Length > 0 && lines[^1].StartsWith("```")) lines = lines.Take(lines.Length - 1).ToArray();
-        string code = string.Join(Environment.NewLine, lines);
+        string code = PastedCode.Extract(Clipboard.ContainsText() ? Clipboard.GetText() : "");
         if (!code.Contains("IExternalCommand"))
         {
             MessageBox.Show(this, "The clipboard does not look like a Revit command (no IExternalCommand). Copy the whole code block from the AI first.", "Revit AI Launcher");

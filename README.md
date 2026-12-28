@@ -4,7 +4,7 @@ Practical recipes for building Autodesk Revit add-ins, and the knowledge an AI a
 Covers **all Revit products** (Architecture, Structure, MEP), not only MEP.
 
 > Status: restructuring in progress. The original samples are preserved in [`legacy/`](legacy). The recipes
-> have been installed and run in Revit 2024.2 on a small test model only; each `RECIPE.md` states what was tested.
+> have been installed and run in Revit 2024.2, 2025.5, 2026.5 and 2027.4 on a small test model only; each `RECIPE.md` states what was tested.
 
 ## Layout
 

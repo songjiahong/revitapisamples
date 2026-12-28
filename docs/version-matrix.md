@@ -21,11 +21,12 @@ Built on 2026-12-25 with .NET SDK 11.0.101: the five recipes, the C# in the Lear
 
 | Installed Revit | `TargetFramework` | Result |
 |---|---|---|
+| 2022 (22.1.70.9), 2023 (23.1.50.23) | `net48` | compiles **[built]**: only the AI workspace template, 2026-12-28 |
 | 2024 (24.2.10.64) | `net48` | compiles **[built]** |
 | 2025.5 (25.5.0.57) | `net10.0-windows` | compiles; `net8.0-windows` fails with CS1705 **[built]** |
 | 2026.5 (26.5.10.38) | `net10.0-windows` | compiles; `net8.0-windows` fails with CS1705 **[built]** |
 | 2027 (27.4.0.31) | `net10.0-windows` | compiles **[built]** |
-| 2025 and 2026 before the .5 updates | `net8.0-windows` | **[unverified]**: no such installation here |
+| 2025 and 2026 before the .5 updates | `net8.0-windows` | the five recipes compile against `RevitAPI.dll` 25.1.0.44 and 26.0.4.409 **[built]**; not run, no such installation here |
 
 CS1705 appears because `RevitAPI.dll` of the updated versions references `System.Runtime` 10.0. For 2025 and 2026 the year
 alone therefore does not decide. `RevitAPI.runtimeconfig.json`, next to `RevitAPI.dll`, names the runtime (`net10.0` in all
@@ -39,11 +40,18 @@ missing or names another runtime. Autodesk does not document this file for the p
 | 2026 and earlier | All users: `C:\ProgramData\Autodesk\Revit\Addins\Revit 2026\`; per user: `C:\Users\<user>\AppData\Roaming\Autodesk\Revit\Addins\Revit 2026\` (as printed for 2026) **[official]** | [Add-in Registration, Revit 2026](https://help.autodesk.com/view/RVT/2026/ENU/?guid=Revit_API_Revit_API_Developers_Guide_Introduction_Add_In_Integration_Add_in_Registration_html) |
 | 2027 | All users moved to `C:\Program Files\Autodesk\Revit\Addins\20XX` and `C:\Program Files\Autodesk\ApplicationPlugins`; per-user locations "still supported" **[official]** | [Autodesk Developer Blog, 2026-04-10](https://blog.autodesk.io/revit-2027-sdk-net-10-api-changes-and-additions/) |
 
+Seen on one Windows PC on 2026-12-28: `Application.CurrentUserAddinsLocation` returns `C:\Users\<user>\AppData\Roaming\Autodesk\Revit\Addins\<year>`
+in 2025.5, 2026.5 and 2027.4 (the plain year, not `Revit 2026`), and manifests there were loaded. `Application.AllUsersAddinsLocation` returns
+`C:\ProgramData\Autodesk\Revit\Addins\<year>` in 2025.5 and 2026.5 and `C:\Program Files\Autodesk\Revit\Addins\2027` in 2027.4.
+The recipes, built as in the table above, loaded and ran in 2024.2, 2025.5, 2026.5 and 2027.4; the starter command
+of the AI workspace template, installed by the launcher, also in 2022.1 and 2023.1.
+
+**.NET 8 add-ins on the updated versions.** On 2026-12-28 add-ins built for `net8.0-windows` against those older DLLs were run in
+2025.5 and 2026.5 without rebuilding: a command installed with an `.addin` file (transaction, WPF window, `System.Text.Json`), and the
+grids, audit and sheet export recipes, started by a test helper. All worked, on .NET 10.0.16. An add-in that uses something .NET 9 or 10 removed
+can still fail. To compile against the updated `RevitAPI.dll` you still need `net10.0-windows`.
+
 ## Not yet verified (do not rely on these)
 
-- `net8.0-windows` for 2025 and 2026 before the .5 updates, and whether their `RevitAPI.runtimeconfig.json` says `net8.0`.
-- That add-ins built as in the table above also load and run (they were only compiled).
-- Whether an add-in built for .NET 8 loads on Revit 2025.5 / 2026.5 (Autodesk says "should continue to work"; no guarantee is stated).
-- The per-user `.addin` folder for Revit 2027 (Autodesk says it is still supported but does not print the path).
-- The exact spelling of the year folder (`Revit 2026` on Autodesk's 2026 page, `20XX` in the 2027 post, a `{{RelYear}}` placeholder in the Hello World walkthrough).
+- Running add-ins in 2025 and 2026 before the .5 updates, and whether their `RevitAPI.runtimeconfig.json` says `net8.0`.
 - Where the Revit 2027 SDK is officially distributed.

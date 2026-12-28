@@ -34,7 +34,7 @@ switch (command)
     case "build":
     case "install":
         IReadOnlyList<OperationOutcome> outcomes = await Operations.RunAsync(workspace, config, years, install: command == "install", Console.WriteLine);
-        return Report(outcomes);
+        return Report(outcomes, installed: command == "install");
 
     case "uninstall":
         return Report(Operations.Uninstall(config, years));
@@ -44,13 +44,13 @@ switch (command)
         return 2;
 }
 
-static int Report(IReadOnlyList<OperationOutcome> outcomes)
+static int Report(IReadOnlyList<OperationOutcome> outcomes, bool installed = false)
 {
     Console.WriteLine();
     foreach (OperationOutcome o in outcomes)
     {
         Console.WriteLine((o.Success ? "OK    " : "FAILED ") + (o.Year == 0 ? "" : "Revit " + o.Year + ": ") + o.Message);
     }
-    if (outcomes.All(o => o.Success)) Console.WriteLine("Next: restart Revit and look on the Add-Ins tab, under External Tools.");
+    if (installed && outcomes.All(o => o.Success)) Console.WriteLine("Next: restart Revit and look on the Add-Ins tab, under External Tools.");
     return outcomes.All(o => o.Success) ? 0 : 1;
 }

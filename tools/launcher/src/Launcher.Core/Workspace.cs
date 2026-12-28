@@ -52,6 +52,27 @@ public static class ProjectName
     public static bool IsValid(string? name) => name != null && Regex.IsMatch(name, @"^[A-Za-z][A-Za-z0-9_]{0,39}$");
 }
 
+public static class PastedCode
+{
+    /// <summary>The code from a chat answer: the first ``` block that holds a command, or the whole text when there are no fences.</summary>
+    public static string Extract(string text)
+    {
+        var blocks = new List<string>();
+        List<string>? block = null;
+        foreach (string line in text.Replace("\r\n", "\n").Split('\n'))
+        {
+            if (line.TrimStart().StartsWith("```", StringComparison.Ordinal))
+            {
+                if (block != null) { blocks.Add(string.Join(Environment.NewLine, block)); block = null; }
+                else block = new List<string>();
+            }
+            else block?.Add(line);
+        }
+        if (block != null) blocks.Add(string.Join(Environment.NewLine, block)); // copied without the closing fence
+        return blocks.FirstOrDefault(b => b.Contains("IExternalCommand")) ?? blocks.FirstOrDefault() ?? text.Trim();
+    }
+}
+
 public sealed record WorkspaceResult(string Folder, IReadOnlyList<string> Written, IReadOnlyList<string> Skipped);
 
 public static class WorkspaceBuilder
@@ -65,6 +86,9 @@ public static class WorkspaceBuilder
     {
         if (!ProjectName.IsValid(projectName)) throw new ArgumentException("Project name must start with a letter and use only letters, digits and _.");
         if (versions.Count == 0) throw new ArgumentException("Pick at least one Revit version.");
+
+        if (File.Exists(Path.Combine(folder, WorkspaceConfig.FileName)) && WorkspaceConfig.Load(folder).ProjectName is var existing && existing != projectName)
+            throw new ArgumentException($"This folder already holds the project {existing}. Use that name, or pick another folder.");
 
         Directory.CreateDirectory(folder);
         var written = new List<string>();

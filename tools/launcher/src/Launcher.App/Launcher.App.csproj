@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <!--
-    Windows-only wizard. NOT RUN YET: it was compiled but never started (the author's machine is not Windows).
+    Windows-only wizard. What was tried on Windows: see the checklist in README.md.
     Publish (from tools/launcher): see README.md.
   -->
   <PropertyGroup>

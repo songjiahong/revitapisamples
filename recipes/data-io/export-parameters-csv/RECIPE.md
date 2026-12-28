@@ -1,7 +1,7 @@
 ---
 id: export-parameters-csv
 title: Export the parameters of the selected elements to a CSV file
-status: draft                        # Compiles for 2024, 2025.5, 2026.5, 2027; installed with the .addin file and run in Revit 2024.2 (24.2.10.64) on a small test model, 2026-12-25. Not run in 2025-2027; Verify steps not all done
+status: draft                        # Compiles for 2024, 2025.5, 2026.5, 2027; installed with the .addin file and run on a small test model in Revit 2024.2 (24.2.10.64, 2026-12-25), 2025.5 (25.5.0.57), 2026.5 (26.5.10.38) and 2027.4 (27.4.0.31, all 2026-12-28). Verify steps not all done
 topic: data-io
 revit_products: [all]
 risk: read-only                      # reads the model; writes one file at a path the user chooses

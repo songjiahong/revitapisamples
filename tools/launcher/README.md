@@ -3,8 +3,8 @@
 A small Windows program that gets a Revit user (no programming needed) from "I want a Revit add-in" to "my AI tool is
 working in the right folder, and the add-in is installed in Revit".
 
-**Status: draft. Compiled and unit-tested on a Mac (Core logic only). The wizard has never been started, and nothing here
-has been run against a real Revit.** Verify on Windows with the checklist below before telling anyone it works.
+**Status: draft. Tried once on one Windows 11 PC on 2026-12-28: the wizard created a project, built it and installed it for
+Revit 2022 to 2027, and the add-in ran in all six.** The unticked items in the checklist below have not been tried.
 
 ## What it does
 
@@ -32,24 +32,28 @@ No Autodesk file is bundled or downloaded. No AI account or key is asked for or 
 ## Build the release (from `tools/launcher`)
 
 ```bash
-dotnet publish src/Launcher.App -c Release -r win-x64 --self-contained -p:PublishSingleFile=true -p:EnableCompressionInSingleFile=true -o dist
+dotnet publish src/Launcher.App -c Release -r win-x64 --self-contained -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true -o dist
 dotnet publish src/Launcher.Cli -c Release -r win-x64 --self-contained false -o dist
 ```
 
-Ship the `dist` folder as a zip: `RevitAiLauncher.exe` (self-contained, about 68 MB) and the small `revitai.*` files next to it.
+Ship the `dist` folder as a zip: `RevitAiLauncher.exe` (self-contained, about 68 MB), the small `revitai.*` files and `Launcher.Core.dll`.
 `revitai` needs a .NET runtime, which a user who builds add-ins has anyway (`RollForward=Major` lets it run on a newer one).
 Windows SmartScreen will warn about an unsigned exe; sign it before wide distribution.
 
-## Verify on Windows (nothing below is confirmed yet)
+## Verify on Windows (ticked: done on 2026-12-28, Revit 2022.1, 2023.1, 2024.2, 2025.5, 2026.5 and 2027.4, .NET SDK 11.0.101)
 
-- [ ] Wizard starts; installed Revit versions are listed; "somewhere else" works.
-- [ ] Project is created; `.revitai\revitai.cmd status` runs and reports the SDK and `RevitAPI.dll`.
-- [ ] `build` succeeds for each of: a .NET Framework year (<= 2024), 2025/2026, 2027. For 2025/2026 the installed
+- [x] Wizard starts; installed Revit versions are listed.
+- [ ] "My Revit is somewhere else" works.
+- [x] Project is created; `.revitai\revitai.cmd status` runs and reports the SDK and `RevitAPI.dll`.
+- [x] `build` succeeds for each of: a .NET Framework year (<= 2024), 2025/2026, 2027. For 2025/2026 the installed
   `RevitAPI.runtimeconfig.json` decides between .NET 8 and .NET 10; `RevitRelease.For` and the template csproj hold the same
-  rule, so change both together. The template compiles against 2024, 2025.5, 2026.5 and 2027
+  rule, so change both together. The template compiles against 2022 to 2024, 2025.5, 2026.5 and 2027
   ([version matrix](../../docs/version-matrix.md)); 2025/2026 on .NET 8 are not tried.
-- [ ] Does a build targeting .NET 8 load on Revit 2025.5 / 2026.5 (.NET 10 runtime)?
-- [ ] `install`: which per-user folder does Revit read, `Addins\2026` or `Addins\Revit 2026` (and the 2027 path)? The installer uses an existing folder, else the plain year.
-- [ ] After a restart the command appears under Add-Ins > External Tools; Revit's first-load security prompt wording.
-- [ ] Locked files: installing while Revit runs is refused with a clear message.
-- [ ] "Use code from clipboard" with a code block copied from a chat website.
+- [x] A build targeting .NET 8 loads and runs on Revit 2025.5 / 2026.5 (.NET 10 runtime); see the version matrix.
+- [x] `install`: the manifest lands in the folder Revit reads (the plain year, `Addins\2027`; see the version matrix); `uninstall` removes it.
+- [x] After a restart Revit asks once per add-in ("Security - Unsigned Add-In": the publisher could not be verified); after Load Once the command
+  is registered and runs (started by a test helper, not by a click in the menu).
+- [ ] The command is visible under Add-Ins > External Tools.
+- [x] Locked files: installing or removing while Revit runs is refused with a clear message.
+- [x] "Use code from clipboard" with a code block and chat text around it.
+- [ ] The same, copied from real chat websites; an AI tool that works in the project folder.
